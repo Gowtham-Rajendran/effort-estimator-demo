@@ -1,53 +1,86 @@
-# React + TypeScript + Vite
+# Effort Estimator Demo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + TypeScript application for estimating project effort, sprint allocations, and timelines for software development projects.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Project Setup**: Define project details, sprint duration, and public holidays
+- **Resource Management**: Add team members with roles (QA, API_DEV, UI_DEV, BA, PM) and capacities
+- **Feature Estimation**: Create features with effort estimates per role
+- **Sequential Allocation**: Development (API/UI) completed before QA testing begins
+- **Sprint Planning**: Automatic allocation across sprints with capacity constraints
+- **Results Visualization**: View completion dates, sprint allocations, and team utilization
 
-## React Compiler
+## Demo
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Click "Load Sample Data" to see a complete example with realistic project data.
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Frontend**: React 19, TypeScript
+- **Build Tool**: Vite
+- **Styling**: CSS with modern design
+- **State Management**: React hooks
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Getting Started
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Gowtham-Rajendran/effort-estimator-demo.git
+   cd effort-estimator-demo
+   ```
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+4. Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+## Usage
+
+1. **Load Sample Data**: Click the button to populate with example data
+2. **Or Manual Setup**:
+   - Create a project with start/end dates and sprint details
+   - Add resources with their roles and daily capacities
+   - Add features with effort estimates per role
+3. **Calculate Estimation**: View sprint allocations, completion dates, and utilization
+
+## Estimation Logic
+
+- **Sequential Phases**: Dev (API_DEV, UI_DEV) → QA → BA/PM
+- **Sprint Allocation**: Effort split across sprints based on available capacity
+- **Completion Dates**: Calculated from sprint end dates
+- **Utilization**: Percentage of capacity used per role
+
+## Project Structure
+
+```
+src/
+├── components/          # React components
+│   ├── ProjectForm.tsx
+│   ├── ResourceForm.tsx
+│   ├── FeatureForm.tsx
+│   ├── ResourceList.tsx
+│   ├── FeatureList.tsx
+│   └── EstimationView.tsx
+├── types/               # TypeScript type definitions
+├── utils/               # Estimation calculation logic
+└── App.tsx              # Main application
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Contributing
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
+Feel free to fork and contribute improvements!
+
+## License
+
+MIT License
 import reactDom from 'eslint-plugin-react-dom'
 
 export default defineConfig([
